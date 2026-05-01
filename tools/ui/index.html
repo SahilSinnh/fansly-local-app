@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sly Timeline</title>
+    <!-- Roboto Font from Brand Guidelines -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- HLS.js for M3U8 streaming -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">Sly</div>
+        <div class="controls">
+            <input type="text" id="usernameInput" placeholder="Enter username..." value="fansly">
+            <button id="fetchBtn" class="primary-btn">Fetch Timeline</button>
+        </div>
+    </header>
+
+    <main class="timeline-container">
+        <div id="loader" class="loader hidden">Loading...</div>
+        <div id="timeline" class="timeline">
+            <!-- Posts will be injected here by app.js -->
+        </div>
+    </main>
+
+    <!-- Template for a post -->
+    <template id="postTemplate">
+        <article class="post">
+            <div class="post-header">
+                <span class="post-date"></span>
+            </div>
+            <div class="post-content"></div>
+            <div class="post-media-grid"></div>
+        </article>
+    </template>
+
+    <!-- Template for an image media item -->
+    <template id="mediaImageTemplate">
+        <div class="media-item">
+            <img src="" alt="Media" loading="lazy">
+            <button class="download-btn" title="Download">⬇</button>
+        </div>
+    </template>
+
+    <!-- Template for a video media item -->
+    <template id="mediaVideoTemplate">
+        <div class="media-item">
+            <video controls preload="none" poster=""></video>
+            <button class="download-btn" title="Download">⬇</button>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>

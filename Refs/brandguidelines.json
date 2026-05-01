@@ -1,0 +1,126 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Roboto",
+      "role": "body"
+    }
+  ],
+  "colors": {
+    "primary": "#141E28",
+    "secondary": "#566678",
+    "accent": "#2699F7",
+    "background": "#FFFFFF",
+    "textPrimary": "#2699F7",
+    "link": "#2699F7"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Roboto",
+      "heading": "Roboto"
+    },
+    "fontStacks": {
+      "heading": [
+        "Roboto",
+        "sans-serif"
+      ],
+      "body": [
+        "Roboto",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Roboto",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "16px",
+      "h2": "16px",
+      "body": "16px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "6px"
+  },
+  "components": {
+    "buttonPrimary": {
+      "background": "#2699F7",
+      "textColor": "#FFFFFF",
+      "borderRadius": "21.875px",
+      "borderRadiusCorners": {
+        "topLeft": "21.875px",
+        "topRight": "21.875px",
+        "bottomRight": "21.875px",
+        "bottomLeft": "21.875px"
+      },
+      "shadow": "none"
+    },
+    "buttonSecondary": {
+      "background": "#4285F4",
+      "textColor": "#FFFFFF",
+      "borderRadius": "21.875px",
+      "borderRadiusCorners": {
+        "topLeft": "21.875px",
+        "topRight": "21.875px",
+        "bottomRight": "21.875px",
+        "bottomLeft": "21.875px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "favicon": "https://fansly.com/assets/images/icons/apple-touch-icon.png?v=12",
+    "ogImage": "https://fansly.com/assets/images/twitter-card-image.png"
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": -1,
+    "reasoning": "No visible or appropriately sized logo candidate was found in the header area. All candidates were either invisible or not suitable as the main brand logo.",
+    "confidence": 0.2,
+    "rejected": true,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 0,
+      "text": "Sign up",
+      "reasoning": "Button #0 ('Sign up') uses the brand's accent color (#2699F7) and has action-oriented text, making it the primary CTA."
+    },
+    "secondary": {
+      "index": 1,
+      "text": "Sign in with Google",
+      "reasoning": "Button #1 ('Sign in with Google') has a different background color (#4285F4) and serves as an alternative login option, making it a suitable secondary CTA."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "modern",
+    "energy": "high",
+    "targetAudience": "content creators and fans"
+  },
+  "designSystem": {
+    "framework": "custom",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": -1,
+        "selectedLogoReasoning": "No visible or appropriately sized logo candidate was found in the header area. All candidates were either invisible or not suitable as the main brand logo.",
+        "confidence": 0.2
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}

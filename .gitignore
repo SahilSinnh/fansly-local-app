@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.tmp/
+data/auth.json
+.env
+.DS_Store
