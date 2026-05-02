@@ -21,3 +21,4 @@
 - `[2026-05-02T05:24:00+05:30] -> [2026-05-02T05:26:00+05:30] (0h 2m 00s):` M4 Fetch Engine - Created `tools/fetch_tool.py` using httpx with signature generation and exponential 429 backoff rate limiting.
 - `[2026-05-02T05:26:00+05:30] -> [2026-05-02T05:29:00+05:30] (0h 3m 00s):` M5 UI Scaffolding & M6 Media Handling - Created `tools/ui/` with hls.js streaming and `tools/downloader.py` using FFmpeg for HLS downloads.
 - `[2026-05-02T05:29:00+05:30] -> [2026-05-02T05:32:00+05:30] (0h 3m 00s):` M7 Integration & End-to-End Workflow - Created `main.py` orchestrator bridging pywebview with the API subsystem.
+- `[2026-05-02T05:32:00+05:30] -> [2026-05-02T05:36:00+05:30] (0h 4m 00s):` M8 Deployment - Created `.gitignore`, `README.md`, and initialized local git repository.
