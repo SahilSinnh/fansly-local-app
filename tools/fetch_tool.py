@@ -65,14 +65,16 @@ class FetchManager:
             
         raise Exception("Max retries exceeded due to 429 Rate Limiting.")
 
-    def resolve_user(self, username: str) -> str:
-        """Resolves a username to their internal account ID."""
+    def resolve_user(self, username: str) -> dict:
+        """Resolves a username to their internal account profile."""
         url = f"https://apiv3.fansly.com/api/v1/account?usernames={username}"
         resp = self._safe_get(url)
         data = resp.json()
         
         try:
-            return data['response'][0]['id']
+            if not data.get('response'):
+                raise ValueError(f"User '{username}' not found or API denied access.")
+            return data['response'][0]
         except (KeyError, IndexError):
             raise Exception(f"Could not resolve username: {username}")
 
@@ -85,11 +87,13 @@ class FetchManager:
     def fetch_full_timeline(self, username: str, max_pages: int = 0):
         """Fetches the timeline, saves raw output to .tmp/raw_response.json"""
         print(f"[FETCH] Resolving user: {username}")
-        model_id = self.resolve_user(username)
+        profile = self.resolve_user(username)
+        model_id = profile['id']
         print(f"[FETCH] Found ID: {model_id}")
         
         all_posts = []
         all_media = []
+        all_bundles = []
         cursor = "0"
         page_count = 0
         
@@ -103,6 +107,7 @@ class FetchManager:
             response_block = data.get('response', {})
             posts = response_block.get('posts', [])
             media = response_block.get('accountMedia', [])
+            bundles = response_block.get('accountMediaBundles', [])
             
             if not posts:
                 print("[FETCH] End of timeline reached.")
@@ -110,6 +115,7 @@ class FetchManager:
                 
             all_posts.extend(posts)
             all_media.extend(media)
+            all_bundles.extend(bundles)
             
             cursor = posts[-1].get('id', '0')
             page_count += 1
@@ -125,8 +131,10 @@ class FetchManager:
         combined_payload = {
             "success": True,
             "response": {
+                "profile": profile,
                 "posts": all_posts,
-                "accountMedia": all_media
+                "accountMedia": all_media,
+                "accountMediaBundles": all_bundles
             }
         }
         

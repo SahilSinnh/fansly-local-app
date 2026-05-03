@@ -12,42 +12,60 @@ from tools.downloader import DownloadManager
 class Api:
     def __init__(self):
         try:
-            self.fetcher = FetchManager()
-            self.downloader = DownloadManager()
+            self._window = None
+            self._fetcher = FetchManager()
+            self._downloader = DownloadManager()
             print("[API] Subsystems initialized.")
         except Exception as e:
             print(f"[API ERROR] Initialization failed: {e}")
-            self.fetcher = None
-            self.downloader = None
+            self._fetcher = None
+            self._downloader = None
 
     def fetch_timeline(self, username: str):
         """Called from JS to fetch timeline and return normalized Pydantic JSON list."""
         print(f"[API] Fetching timeline for {username}...")
-        if not self.fetcher:
-            return []
+        if not self._fetcher:
+            return {"profile": {}, "posts": []}
             
         try:
-            # We fetch 1 page for UI responsiveness, can be expanded
-            raw_data = self.fetcher.fetch_full_timeline(username, max_pages=1)
+            raw_data = self._fetcher.fetch_full_timeline(username, max_pages=0)
             response_block = raw_data.get('response', {})
             
             # Normalize with DataModeler
+            profile = DataModeler.parse_profile(response_block.get('profile', {}))
             posts = DataModeler.parse_timeline(response_block)
             
             # Convert Pydantic models to pure dicts for pywebview to serialize
-            return [p.model_dump() for p in posts]
+            return {
+                "profile": profile.model_dump(),
+                "posts": [p.model_dump() for p in posts]
+            }
             
         except Exception as e:
             print(f"[API ERROR] fetch_timeline failed: {e}")
-            return []
+            import traceback
+            traceback.print_exc()
+            return {"error": str(e), "profile": {}, "posts": []}
 
-    def download_media(self, media_dict: dict):
-        """Called from JS to download media. Wraps downloader."""
+    def set_window(self, window):
+        self._window = window
+        self._downloader.set_window(window)
+
+    def download_media(self, media_dict: dict, task_id: str):
+        """Called from JS to download media. Runs asynchronously."""
         print(f"[API] Downloading media {media_dict.get('media_id')}...")
-        if not self.downloader:
+        if not self._downloader:
             return {"success": False, "error": "Downloader not initialized."}
             
-        return self.downloader.download_media(media_dict)
+        import threading
+        thread = threading.Thread(target=self._downloader.download_media_async, args=(media_dict, task_id))
+        thread.start()
+        return {"success": True, "status": "started", "task_id": task_id}
+        
+    def cancel_download(self, task_id: str):
+        if self._downloader:
+            self._downloader.cancel_download(task_id)
+        return True
 
 def main():
     print("[MAIN] Starting Sly Orchestrator...")
@@ -57,7 +75,7 @@ def main():
     
     # We must use a backend that supports evaluate_js robustly. PySide6 or cef.
     # Since we set up PySide6 earlier:
-    webview.create_window(
+    window = webview.create_window(
         'Sly Timeline', 
         url=f'file:///{html_path.replace(chr(92), "/")}', # Handle Windows backslashes
         js_api=api,
@@ -65,8 +83,13 @@ def main():
         height=800,
         background_color='#141E28'
     )
+    api.set_window(window)
     
-    webview.start(gui='pyside6', debug=True)
+    # Ignore deprecation warning from httpx
+    import warnings
+    warnings.filterwarnings("ignore", message=".*URL.raw is deprecated.*")
+    
+    webview.start(gui='pyside6', debug=False)
 
 if __name__ == '__main__':
     main()

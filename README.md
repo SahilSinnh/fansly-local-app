@@ -3,11 +3,16 @@
 Sly is a robust, local-first Windows desktop application built with Python and pywebview to consume and render the Fansly timeline using Vanilla JS. It utilizes a deterministic multi-agent **A.N.T.** architecture following the **B.L.A.S.T.** protocol.
 
 ## Features
-- **Local-First Architecture**: All data and media are handled locally without a middle server.
+- **Premium Single Page Application (SPA)**: Home and User Timeline views with full history routing (Mouse Back/Forward support) and a glassmorphism design system.
+- **Dynamic User Statistics**: Automatically calculated Followers (spoofed), Posts, Videos, Photos, Likes, and Comments. Deep-linked to auto-filter the timeline.
+- **Dual View Modes**: Switch between **Post View** (full cards with text truncation) and **Gallery View** (pure media grid with caption overlays and post-group highlighters).
+- **Responsive Layout**: Slider-based control over grid density dynamically adjusting columns.
+- **Batch Media Selection**: Checkbox system overlaid on media for batch downloading and copying post/media IDs, including Select All functionality.
+- **Asynchronous Download Manager**: Fully integrated background python task system passing live progress to a sliding UI side-panel with cancellation support.
 - **Session Auth Injection**: Authenticates seamlessly using an embedded pywebview browser.
-- **Adaptive HLS Streaming**: Streams `.m3u8` video content directly in the UI using `hls.js`.
-- **Direct FFmpeg Downloads**: Safely downloads and remuxes HLS variants via local ffmpeg subprocesses.
-- **Rate-Limit Resilience**: Incorporates exponential backoff to handle HTTP 429 safely.
+- **Local Video Buffering Pipeline**: Bypasses browser CORS/Cookie restrictions by transparently downloading protected `.m3u8` to local `.mp4` caches via FFmpeg before native playback.
+- **Direct FFmpeg Downloads**: Downloads and remuxes HLS variants via ffmpeg using synced session cookies, saving directly as `User/DateTime_PostID_Caption_01.ext`.
+- **Advanced Filtering/Sorting**: Consolidated "Advanced Filters" panel covering Date Ranges, Media Type, Unlocked States. Sort by Date, Likes, Comments, or Video Duration.
 
 ## Requirements
 - Python 3.10+

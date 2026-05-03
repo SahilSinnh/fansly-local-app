@@ -49,3 +49,10 @@ class PostModel(BaseModel):
 - **Layer 1 (Architecture)**: Markdown SOPs and specifications (`architecture/`). All `.md` files must be updated on any structural change.
 - **Layer 2 (Navigation)**: LLM Orchestrator routing tasks.
 - **Layer 3 (Tools)**: Deterministic Python scripts (`tools/`). Permanent data and downloads go to `./data/`. Temporary files in `.tmp/`.
+
+### Documentation Sync Protocol (A.N.T. Sync)
+- **Trigger**: MUST be invoked after every feature implementation, major bug fix, or refactor.
+- **Mandatory Files**: `progress.md`, `project_state.md`, `task_plan.md`, `README.md`, `findings.md`.
+- **Timestamping**: All updates must use ISO8601 format `[YYYY-MM-DDTHH:MM:SS+HH:MM]`.
+- **Duration Tracking**: Feature logs must track `[START] -> [END] (DURATION)`.
+- **State Integrity**: `project_state.md` agent prompts must be refined to reflect current work-in-progress, not just historical tasks.

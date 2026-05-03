@@ -1,10 +1,10 @@
 # Multi-Agent B.L.A.S.T. Architecture & Task Plan
 
-*Last Updated: [2026-05-02T05:11:00+05:30]*
+*Last Updated: [2026-05-04T02:00:00+05:30]*
 
 ## Architecture (Modules + Flow)
 The application follows the A.N.T. (Architecture, Navigation, Tools) 3-layer architecture under the B.L.A.S.T. protocol.
-- **Layer 1 (Architecture)**: Specifications, schemas, and markdown rules defining the endpoints (`project_state.md`, `gemini.md`).
+- **Layer 1 (Architecture)**: Specifications, schemas, and markdown rules defining the endpoints (`project_state.md`, `gemini.md`).  All the existing API docs are saved `Fansly - API Docs/`.
 - **Layer 2 (Navigation / Orchestration)**: The routing layer that manages state and passes data between agents.
 - **Layer 3 (Tools)**: The actual Python execution scripts that do the heavy lifting (e.g., hitting the API, generating hashes).
 
@@ -17,35 +17,36 @@ The application follows the A.N.T. (Architecture, Navigation, Tools) 3-layer arc
 
 1. **Auth Agent**: Captures pywebview session securely.
 2. **Fetch Agent**: Executes `httpx` API calls, generates `fansly-client-check` signatures. Respects HTTP 429 rate limits strictly.
-3. **API Intelligence & Data Modeling Agent**: Maps `contentId` to `accountMedia` entities safely using Pydantic.
+3. **API Intelligence & Data Modeling Agent**: Maps `contentId` to `accountMedia` entities safely using Pydantic. All the existing API docs are saved `Fansly - API Docs/`.
 4. **State & Orchestrator Agent**: Syncs parsed data with the local `./data/` disk cache and the UI frontend.
 5. **UI & Media Agent**: Renders the Vanilla JS pywebview window. Handles lazy loading, HLS/M3U8 streaming, and explicit media downloading logic.
 
-## Milestones & Acceptance Criteria
+## Milestones & Status
 
-*(Note: Every granular change during implementation requires an update to all MD files and must be logged with ISO timestamps `[YYYY-MM-DDTHH:MM:SS]`. Feature completion must track total duration.)*
+- **M1: API Understanding & Data Schema Finalization** [COMPLETE]
+- **M2: Auth System Integration** [COMPLETE]
+- **M3: Data Modeling & Transformation** [COMPLETE]
+- **M4: Fetch Engine & Rate Limiting** [COMPLETE]
+- **M5: UI (pywebview) Scaffolding** [COMPLETE]
+- **M6: Media Handling & Performance** [COMPLETE]
+- **M7: Integration & End-to-End Workflow** [COMPLETE]
+- **M8: Deployment & GitOps** [COMPLETE]
 
-- **M1: API Understanding & Data Schema Finalization**
-  - Extract endpoints, map the schema in `gemini.md`.
-  - *Accept*: Raw timeline fetch works programmatically.
-- **M2: Auth System Integration**
-  - Implement browser-based login and automated header extraction.
-  - *Accept*: Authenticated requests succeed without manual copy-pasting.
-- **M3: Data Modeling & Transformation**
-  - Build adaptive Pydantic models.
-  - *Accept*: Can parse `sampledata.json` with missing/extra fields without throwing exceptions.
-- **M4: Fetch Engine & Rate Limiting**
-  - Implement pagination, strict exponential backoff for 429s, and signature hashing.
-  - *Accept*: A complete user timeline can be fetched reliably.
-- **M5: UI (pywebview) Scaffolding**
-  - Build the Vanilla JS frontend based on `brandguidelines.json`.
-  - *Accept*: Posts and placeholders display correctly in a desktop window.
-- **M6: Media Handling & Performance**
-  - Implement lazy loading, local thumbnail caching, and HLS/M3U8 parsing (via `hls.js` inside Vanilla JS). Implement explicit 'Download' functionality per post (with `ffmpeg` concatenation for M3U8).
-  - *Accept*: Smooth scrolling with large datasets; videos play adaptively; downloads save correctly to `./data/`.
-- **M7: Integration & End-to-End Workflow**
-  - Connect all agents into a unified pipeline.
-  - *Accept*: User search → fetch → display works seamlessly.
-- **M8: Deployment & GitOps**
-  - Initialize local Git repo, configure `.gitignore`, and set up push routines.
-  - *Accept*: Code is versioned and pushed to the remote repository.
+## Phase 3: Advanced Features & Polish (Current)
+- **F1: Aesthetic Overhaul & Premium UI**: Glassmorphism, centered search, Outfit/Inter typography, new Profile Header with Stats bar. [COMPLETE]
+- **F2: Gallery vs Post View Toggles**: Multi-view layout system with state preservation and gallery caption overlays. [COMPLETE]
+- **F3: Advanced Filtering & Sorting**: Unlocked filter, duration-based sorting, `sessionStorage` persistence. [COMPLETE]
+- **F4: Download Reliability**: Header-based `ffmpeg` authentication with explicit filename formatting (`User/DateTime_PostID_Caption`). [COMPLETE]
+- **F5: SPA Navigation**: Home Page to User Page routing, History API (Mouse Back/Forward) integration. [COMPLETE]
+- **F6: Advanced UI Elements**: Date filters, Toast Notifications, Checkbox Selections, Grouping indicators, and multi-media overlays. [COMPLETE]
+- **F7: Local Buffering Pipeline**: Video streaming proxying via ffmpeg downloads for cookie injection bypass. [COMPLETE]
+## Phase 4: Final UI/UX Refinements (Current)
+- **F8: Dynamic UI Adjustments**: Responsive Grid Column Sliders (Post and Gallery Views). [COMPLETE]
+- **F9: Filter Consolidation**: Consolidated Advanced Filters popover. [COMPLETE]
+- **F10: Download Manager**: Background Python tasks synced with an asynchronous JS Download Panel (Progress bars + Cancellations). [COMPLETE]
+- **F11: Selection Checkboxes**: Shifted interaction zones (bottom-right) and added Select All/Deselect All buttons. [COMPLETE]
+- **F12: Profile Analytics Integration**: Deep linking stat clicks to auto-filtering the timeline view. [COMPLETE]
+- **F13: Enhanced Readability**: Proper text truncation and expansion ("See More") in Gallery overlays. [COMPLETE]
+
+## Phase 5: Horizon
+- **F14: Multi-Account / Switcher Support**: Ability to manage multiple auth tokens. [PLANNED]

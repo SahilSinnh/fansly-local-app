@@ -2,5 +2,7 @@ __pycache__/
 *.pyc
 .tmp/
 data/auth.json
+data/Downloads
 .env
 .DS_Store
+Refs/

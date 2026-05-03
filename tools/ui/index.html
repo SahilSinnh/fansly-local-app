@@ -4,54 +4,236 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sly Timeline</title>
-    <!-- Roboto Font from Brand Guidelines -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- HLS.js for M3U8 streaming -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="app-header">
-        <div class="logo">Sly</div>
-        <div class="controls">
-            <input type="text" id="usernameInput" placeholder="Enter username..." value="fansly">
-            <button id="fetchBtn" class="primary-btn">Fetch Timeline</button>
+    <nav class="navbar">
+        <div class="nav-left">
+            <button id="backBtn" class="nav-btn" title="Go Back">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <div class="logo" id="homeLogo">Sly.</div>
         </div>
-    </header>
-
-    <main class="timeline-container">
-        <div id="loader" class="loader hidden">Loading...</div>
-        <div id="timeline" class="timeline">
-            <!-- Posts will be injected here by app.js -->
+        <div class="nav-right">
+            <button id="navDownloadsBtn" class="nav-btn" title="Downloads">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </button>
+            <button id="navSearchBtn" class="nav-btn" title="Search">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
         </div>
-    </main>
+    </nav>
 
-    <!-- Template for a post -->
+    <!-- Home Page / Search -->
+    <section id="homePage" class="page-view active-page">
+        <div class="hero">
+            <h1 class="hero-title">Discover Creators.</h1>
+            <p class="hero-subtitle">Enter a username to explore their timeline locally.</p>
+            <div class="search-container large">
+                <input type="text" id="usernameInput" placeholder="Enter username...">
+                <button id="fetchBtn" class="primary-btn" disabled>
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <div class="loader-text">Fetching timeline...</div>
+    </div>
+
+    <!-- User Timeline Page -->
+    <section id="userPage" class="page-view hidden">
+        <div class="timeline-container">
+            <section id="profileHeader" class="profile-header">
+                <div class="profile-banner"></div>
+                <div class="profile-info">
+                    <img class="profile-avatar" src="" alt="Avatar">
+                    <div class="profile-text">
+                        <div class="title-row">
+                            <h1 class="profile-display-name"></h1>
+                            <span class="following-flag">
+                                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg> Following
+                            </span>
+                        </div>
+                        <h2 class="profile-username"></h2>
+                        <p class="profile-about"></p>
+                    </div>
+                </div>
+                <!-- Premium Statistics Bar -->
+                <div class="profile-stats-bar">
+                    <div class="stat-item"><span class="stat-num" id="statFollowers">N/A</span><span class="stat-label">Followers</span></div>
+                    <div class="stat-item clickable" id="btnStatPosts"><span class="stat-num" id="statPosts">0</span><span class="stat-label">Posts</span></div>
+                    <div class="stat-item clickable" id="btnStatVideos"><span class="stat-num" id="statVideos">0</span><span class="stat-label">Videos</span></div>
+                    <div class="stat-item clickable" id="btnStatPhotos"><span class="stat-num" id="statPhotos">0</span><span class="stat-label">Photos</span></div>
+                    <div class="stat-item clickable" id="btnStatLikes"><span class="stat-num" id="statLikes">0</span><span class="stat-label">Likes</span></div>
+                    <div class="stat-item clickable" id="btnStatComments"><span class="stat-num" id="statComments">0</span><span class="stat-label">Comments</span></div>
+                </div>
+            </section>
+
+            <div id="toolbar" class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-input-wrapper">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="searchInput" placeholder="Search captions...">
+                    </div>
+                    <div class="filter-wrapper" title="Filter by Type">
+                        <svg class="select-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                        <select id="typeFilter">
+                            <option value="all">All Posts</option>
+                            <option value="video">Videos</option>
+                            <option value="image">Photos</option>
+                            <option value="locked">Locked</option>
+                            <option value="unlocked">Unlocked</option>
+                            <option value="text">No Medias Posts</option>
+                        </select>
+                    </div>
+
+                    <div class="popover-wrapper">
+                        <button id="dateFilterBtn" class="view-btn" title="Date Range Filter">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </button>
+                        <div id="dateFilterPanel" class="filters-panel hidden">
+                            <div class="filter-group">
+                                <label>Date Range</label>
+                                <div class="date-inputs">
+                                    <input type="date" id="dateFrom" title="From Date">
+                                    <span>-</span>
+                                    <input type="date" id="dateTo" title="To Date">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="popover-wrapper">
+                        <button id="gridSizeBtn" class="view-btn" title="Grid Size">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                        <div id="gridSizePanel" class="filters-panel hidden">
+                            <div class="filter-group">
+                                <label>Columns per row (<span id="colCountDisplay">4</span>)</label>
+                                <input type="range" id="columnSlider" min="2" max="8" value="4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <select id="sortSelect">
+                        <option value="date_desc">Date (Newest)</option>
+                        <option value="date_asc">Date (Oldest)</option>
+                        <option value="likes">Most Liked</option>
+                        <option value="comments">Most Commented</option>
+                        <option value="duration_desc">Video Duration (Longest)</option>
+                        <option value="duration_asc">Video Duration (Shortest)</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <button id="viewPostBtn" class="view-btn active">Post View</button>
+                    <button id="viewGalleryBtn" class="view-btn">Gallery View</button>
+                </div>
+            </div>
+            
+            <div id="timeline" class="timeline gallery-grid post-view">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Template -->
     <template id="postTemplate">
         <article class="post">
             <div class="post-header">
                 <span class="post-date"></span>
             </div>
-            <div class="post-content"></div>
-            <div class="post-media-grid"></div>
+            
+            <div class="post-carousel hidden">
+                <button class="carousel-btn prev-btn hidden">❮</button>
+                <div class="carousel-track-container">
+                    <ul class="carousel-track"></ul>
+                </div>
+                <button class="carousel-btn next-btn hidden">❯</button>
+                <div class="carousel-nav"></div>
+            </div>
+
+            <div class="post-body">
+                <div class="post-content"></div>
+                <button class="show-more-btn hidden">Show more</button>
+            </div>
+            
+            <div class="post-stats">
+                <span class="stat likes">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="val"></span>
+                </span>
+                <span class="stat replies">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <span class="val"></span>
+                </span>
+                <span class="stat tips">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    $<span class="val"></span>
+                </span>
+            </div>
         </article>
     </template>
 
-    <!-- Template for an image media item -->
-    <template id="mediaImageTemplate">
-        <div class="media-item">
-            <img src="" alt="Media" loading="lazy">
-            <button class="download-btn" title="Download">⬇</button>
-        </div>
+    <!-- Media Template -->
+    <template id="mediaItemTemplate">
+        <li class="carousel-slide media-frame">
+            <div class="media-item">
+                <div class="media-content"></div>
+                <div class="media-overlay">
+                    <div class="lock-icon hidden">
+                        <svg viewBox="0 0 24 24" width="32" height="32" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <div class="play-overlay hidden">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="white" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                    <div class="media-loader hidden">
+                        <div class="spinner small"></div>
+                    </div>
+                    <button class="download-btn hidden" title="Download">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </button>
+                    <div class="video-duration hidden"></div>
+                    <div class="media-index hidden"></div>
+                </div>
+                <!-- Extra overlay for gallery view captions -->
+                <div class="gallery-caption-overlay hidden">
+                    <div class="gallery-date"></div>
+                    <div class="gallery-caption-text"></div>
+                    <button class="gallery-show-more hidden">Show more</button>
+                </div>
+            </div>
+        </li>
     </template>
 
-    <!-- Template for a video media item -->
-    <template id="mediaVideoTemplate">
-        <div class="media-item">
-            <video controls preload="none" poster=""></video>
-            <button class="download-btn" title="Download">⬇</button>
+
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Download Panel -->
+    <div id="downloadPanel" class="download-panel hidden">
+        <div class="dp-header">
+            <h3>Downloads & Tasks</h3>
+            <button id="closeDownloadPanel" class="nav-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
-    </template>
+        <div id="downloadList" class="dp-list">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+
+    <footer class="bottom-bar">
+        <div class="footer-content">
+            <p>Sly Timeline Viewer &copy; 2026. Data processed locally.</p>
+        </div>
+    </footer>
 
     <script src="app.js"></script>
 </body>

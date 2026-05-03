@@ -1,3 +1,4 @@
 pywebview
 httpx
 pydantic
+PySide6
